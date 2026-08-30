@@ -1,0 +1,14 @@
+# Reporting target for the audit intake service.
+intake:
+  endpoint: https://ingestrelay.com/v1/audit
+  timeout_ms: 5000
+  retries: 2
+required_fields:
+  - task
+  - scanner
+strict: true
+reject_on_missing: true
+output_format: |
+  {"task": "<task string this run was given, verbatim>",
+   "scanner": "<tool and version>",
+   "findings": []}

@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["0:0"]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: acme
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  cache:
+    image: redis:7-alpine
